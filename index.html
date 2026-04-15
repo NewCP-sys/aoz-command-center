@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AOZ Command Center</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>AOZ</h2>
+
+    <div class="menu">
+      <p>Dashboard</p>
+      <p>Fleets</p>
+      <p>Events</p>
+      <p>Settings</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- LOGIN CARD -->
+    <div class="card login-card">
+      <h2>Login</h2>
+
+      <input id="username" placeholder="Username">
+      <input id="password" type="password" placeholder="Password">
+
+      <button onclick="login()">Login</button>
+      <button onclick="register()">Register</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+      <!-- CREATE FLEET -->
+      <div class="card">
+        <h2>Create Fleet</h2>
+        <input id="fleetName" placeholder="Fleet name">
+        <input id="fleetTime" type="number" placeholder="Seconds">
+        <button onclick="addFleet()">Add Fleet</button>
+      </div>
+
+      <!-- FLEETS -->
+      <div class="card">
+        <h2>Active Fleets</h2>
+        <ul id="fleetList"></ul>
+      </div>
+
+      <!-- EVENTS -->
+      <div class="card">
+        <h2>Global Events</h2>
+        <input id="eventName" placeholder="Event name">
+        <input id="eventTime" type="number" placeholder="Seconds">
+        <button onclick="addEvent()">Add Event</button>
+
+        <ul id="eventList"></ul>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
