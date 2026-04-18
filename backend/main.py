@@ -70,7 +70,6 @@ def register(user: User):
 
     return {"message": "user created"}
 
-
 @app.post("/login")
 def login(user: User):
     db_user = users.get(user.username)
@@ -88,7 +87,7 @@ def login(user: User):
         "token_type": "bearer"
     }
 
-# ---------------- FLEETS (PER USER) ----------------
+# ---------------- FLEETS ----------------
 @app.get("/fleets")
 def get_fleets(token: str):
     username = get_current_user(token)
@@ -97,7 +96,6 @@ def get_fleets(token: str):
         raise HTTPException(status_code=401, detail="Invalid token")
 
     return user_fleets.get(username, [])
-
 
 @app.post("/fleets")
 def add_fleet(fleet: Fleet, token: str):
@@ -122,12 +120,12 @@ def delete_fleet(fleet_id: int, token: str):
 
     user_fleets[username] = [
         f for f in user_fleets.get(username, [])
-        if f["id"] != fleet_id
+        if f.id != fleet_id
     ]
 
     return {"message": "fleet deleted"}
 
-# ---------------- EVENTS (PER USER) ----------------
+# ---------------- EVENTS ----------------
 @app.get("/events")
 def get_events(token: str):
     username = get_current_user(token)
@@ -136,7 +134,6 @@ def get_events(token: str):
         raise HTTPException(status_code=401, detail="Invalid token")
 
     return user_events.get(username, [])
-
 
 @app.post("/events")
 def add_event(event: Event, token: str):
@@ -152,7 +149,6 @@ def add_event(event: Event, token: str):
 
     return {"message": "event added"}
 
-
 @app.delete("/events/{event_id}")
 def delete_event(event_id: int, token: str):
     username = get_current_user(token)
@@ -162,7 +158,7 @@ def delete_event(event_id: int, token: str):
 
     user_events[username] = [
         e for e in user_events.get(username, [])
-        if e["id"] != event_id
+        if e.id != event_id
     ]
 
     return {"message": "event deleted"}
