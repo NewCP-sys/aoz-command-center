@@ -172,3 +172,4 @@ def delete_event(event_id: int, token: str):
     ]
 
     return {"message": "event deleted"}
+print("forcing deploy")
